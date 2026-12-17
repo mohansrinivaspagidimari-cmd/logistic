@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logistic Regression - Machine Learning Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #fff0e9;
+    color: #49312d;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #9d3e35, #e77b63);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #ffe4da;
+    font-size: 17px;
+}
+
+nav {
+    background: #6f2927;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffc4ad;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(120, 55, 45, 0.08);
+}
+
+h2 {
+    color: #b44c3e;
+    border-left: 5px solid #e88b72;
+    padding-left: 12px;
+    margin-bottom: 17px;
+}
+
+h3 {
+    color: #c65d4b;
+    margin: 20px 0 10px;
+}
+
+p {
+    margin-bottom: 14px;
+}
+
+ul, ol {
+    margin-left: 25px;
+    margin-bottom: 15px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.highlight {
+    background: #fff0e9;
+    border-left: 4px solid #df785e;
+    padding: 18px;
+    margin: 18px 0;
+    border-radius: 8px;
+}
+
+.formula {
+    background: #ffe7dc;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #9d3e35;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+pre {
+    background: #392927;
+    color: #ffe8df;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 18px 0;
+    line-height: 1.6;
+}
+
+pre code {
+    color: inherit;
+}
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.step {
+    background: #fff0e9;
+    border: 1px solid #f2c5b5;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+    color: #9d3e35;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #edc9bd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #ffe7dc;
+    color: #873b32;
+}
+
+footer {
+    background: #6f2927;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width: 650px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Logistic Regression</h1>
+    <p>Understanding Classification in Machine Learning</p>
+</header>
+
+<nav>
+    <a href="#intro">Introduction</a>
+    <a href="#types">Types</a>
+    <a href="#working">Working</a>
+    <a href="#python">Python</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#conclusion">Conclusion</a>
+</nav>
+
+<div class="container">
+
+<section id="intro">
+    <h2>1. Introduction to Logistic Regression</h2>
+
+    <p>
+        Logistic Regression is a supervised machine learning algorithm
+        mainly used for classification problems. It predicts the
+        probability that an input belongs to a particular class.
+    </p>
+
+    <p>
+        Unlike Linear Regression, which predicts continuous numerical
+        values, Logistic Regression predicts categories such as
+        Yes or No, True or False, and Spam or Not Spam.
+    </p>
+
+    <div class="highlight">
+        <b>Simple Definition:</b> Logistic Regression is a machine
+        learning algorithm that predicts the probability of an event
+        and assigns the input to a class based on a decision threshold.
+    </div>
+
+    <p><b>Example:</b> Predicting whether an email is spam or not spam.</p>
+</section>
+
+<section>
+    <h2>2. What is Classification?</h2>
+
+    <p>
+        Classification is a type of supervised learning where a model
+        learns from labelled data and predicts a category for new data.
+    </p>
+
+    <h3>Examples:</h3>
+    <ul>
+        <li>Email: Spam or Not Spam.</li>
+        <li>Banking: Loan Approved or Rejected.</li>
+        <li>Healthcare: Positive or Negative classification.</li>
+        <li>Business: Customer Will Leave or Stay.</li>
+        <li>Education: Pass or Fail prediction.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>3. Linear Regression vs Logistic Regression</h2>
+
+    <table>
+        <tr>
+            <th>Linear Regression</th>
+            <th>Logistic Regression</th>
+        </tr>
+        <tr>
+            <td>Used for regression problems.</td>
+            <td>Used mainly for classification.</td>
+        </tr>
+        <tr>
+            <td>Predicts continuous values.</td>
+            <td>Predicts class probabilities.</td>
+        </tr>
+        <tr>
+            <td>Uses a linear equation.</td>
+            <td>Uses a logistic or sigmoid function.</td>
+        </tr>
+        <tr>
+            <td>Output can have any real value.</td>
+            <td>Probability output is between 0 and 1.</td>
+        </tr>
+    </table>
+</section>
+
+<section id="types">
+    <h2>4. Types of Logistic Regression</h2>
+
+    <h3>1. Binary Logistic Regression</h3>
+    <p>
+        Used when there are only two possible classes.
+    </p>
+    <p><b>Example:</b> Pass or Fail.</p>
+
+    <h3>2. Multinomial Logistic Regression</h3>
+    <p>
+        Used when the target variable has three or more unordered classes.
+    </p>
+    <p><b>Example:</b> Predicting transport choice: Bus, Train, or Car.</p>
+
+    <h3>3. Ordinal Logistic Regression</h3>
+    <p>
+        Used when the target variable has three or more ordered categories.
+    </p>
+    <p><b>Example:</b> Customer satisfaction: Low, Medium, or High.</p>
+</section>
+
+<section id="working">
+    <h2>5. Mathematical Equation of Logistic Regression</h2>
+
+    <p>
+        Logistic Regression first calculates a linear combination
+        of input features and then converts the result into a
+        probability using the sigmoid function.
+    </p>
+
+    <div class="formula">
+        z = b₀ + b₁X₁ + b₂X₂ + ... + bₙXₙ
+    </div>
+
+    <h3>Sigmoid Function</h3>
+
+    <div class="formula">
+        P = 1 / (1 + e<sup>-z</sup>)
+    </div>
+
+    <p>Where:</p>
+    <ul>
+        <li><b>P:</b> Predicted probability.</li>
+        <li><b>z:</b> Linear combination of input features.</li>
+        <li><b>e:</b> Mathematical constant approximately equal to 2.718.</li>
+        <li><b>b₀:</b> Intercept.</li>
+        <li><b>b₁, b₂:</b> Model coefficients.</li>
+    </ul>
+
+    <div class="highlight">
+        The sigmoid function converts any real-valued input into a
+        probability between 0 and 1.
+    </div>
+
+    <h3>Decision Threshold</h3>
+    <p>
+        A common classification threshold is 0.5:
+    </p>
+
+    <ul>
+        <li>If probability is 0.5 or greater, predict Class 1.</li>
+        <li>If probability is less than 0.5, predict Class 0.</li>
+    </ul>
+
+    <p>
+        The threshold can be adjusted depending on the application
+        and the cost of different types of prediction errors.
+    </p>
+</section>
+
+<section>
+    <h2>6. How Does Logistic Regression Work?</h2>
+
+    <div class="workflow">
+        <div class="step">1. Collect Data</div>
+        <div class="step">2. Prepare Data</div>
+        <div class="step">3. Train Model</div>
+        <div class="step">4. Calculate Probability</div>
+        <div class="step">5. Predict Class</div>
+    </div>
+
+    <h3>Step-by-Step Process</h3>
+
+    <ol>
+        <li>Collect a labelled dataset.</li>
+        <li>Clean the data and prepare input features.</li>
+        <li>Split data into training and testing sets.</li>
+        <li>Train the Logistic Regression model.</li>
+        <li>The model calculates probabilities using the sigmoid function.</li>
+        <li>Apply a decision threshold to assign a class.</li>
+        <li>Evaluate the model using classification metrics.</li>
+    </ol>
+</section>
+
+<section id="python">
+    <h2>7. Implementing Logistic Regression Using Python</h2>
+
+    <p>
+        We can implement Logistic Regression using Python and
+        the Scikit-learn library. This example predicts whether
+        a breast tumour belongs to the benign or malignant class
+        using a public educational dataset.
+    </p>
+
+    <h3>Step 1: Install Libraries</h3>
+
+    <pre><code>pip install numpy pandas matplotlib scikit-learn</code></pre>
+
+    <h3>Step 2: Import Libraries</h3>
+
+    <pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    classification_report
+)</code></pre>
+
+    <h3>Step 3: Load Dataset</h3>
+
+    <pre><code>data = load_breast_cancer()
+
+X = data.data
+y = data.target
+
+print("Features:", X.shape)
+print("Target:", y.shape)</code></pre>
+
+    <h3>Step 4: Split Dataset</h3>
+
+    <pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)</code></pre>
+
+    <h3>Step 5: Feature Scaling</h3>
+
+    <pre><code>scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)</code></pre>
+
+    <h3>Step 6: Train the Model</h3>
+
+    <pre><code>model = LogisticRegression(max_iter=1000)
+
+model.fit(X_train, y_train)
+
+print("Model Training Completed")</code></pre>
+
+    <h3>Step 7: Make Predictions</h3>
+
+    <pre><code>y_pred = model.predict(X_test)
+
+print("Actual Values:", y_test[:10])
+print("Predicted Values:", y_pred[:10])</code></pre>
+
+    <h3>Step 8: Evaluate the Model</h3>
+
+    <pre><code>accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy:", accuracy)
+
+print("Confusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+print("Classification Report:")
+print(classification_report(
+    y_test,
+    y_pred,
+    target_names=data.target_names
+))</code></pre>
+
+    <h3>Step 9: Predict Probability</h3>
+
+    <pre><code>probabilities = model.predict_proba(X_test)
+
+print("Class Probabilities:")
+print(probabilities[:5])</code></pre>
+
+    <div class="highlight">
+        <b>Expected Output:</b> The model displays predicted classes,
+        probabilities, accuracy, a confusion matrix, and a
+        classification report. Results may vary with the dataset
+        and model configuration.
+    </div>
+</section>
+
+<section id="evaluation">
+    <h2>8. Evaluation Metrics</h2>
+
+    <h3>1. Accuracy</h3>
+    <p>
+        Measures the proportion of total predictions that are correct.
+    </p>
+
+    <div class="formula">
+        Accuracy = (TP + TN) / (TP + TN + FP + FN)
+    </div>
+
+    <h3>2. Precision</h3>
+    <p>
+        Measures how many predicted positive cases are actually positive.
+    </p>
+
+    <div class="formula">
+        Precision = TP / (TP + FP)
+    </div>
+
+    <h3>3. Recall</h3>
+    <p>
+        Measures how many actual positive cases the model correctly identifies.
+    </p>
+
+    <div class="formula">
+        Recall = TP / (TP + FN)
+    </div>
+
+    <h3>4. F1-Score</h3>
+    <p>
+        Combines precision and recall using their harmonic mean.
+    </p>
+
+    <div class="formula">
+        F1 = 2 × (Precision × Recall) / (Precision + Recall)
+    </div>
+
+    <h3>5. Confusion Matrix</h3>
+
+    <table>
+        <tr>
+            <th></th>
+            <th>Predicted Positive</th>
+            <th>Predicted Negative</th>
+        </tr>
+        <tr>
+            <th>Actual Positive</th>
+            <td>True Positive (TP)</td>
+            <td>False Negative (FN)</td>
+        </tr>
+        <tr>
+            <th>Actual Negative</th>
+            <td>False Positive (FP)</td>
+            <td>True Negative (TN)</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>9. Advantages of Logistic Regression</h2>
+
+    <ul>
+        <li>Simple and easy to implement.</li>
+        <li>Provides probability-based predictions.</li>
+        <li>Easy to interpret with suitable feature preparation.</li>
+        <li>Fast to train on many datasets.</li>
+        <li>Works well for many linearly separable classification problems.</li>
+    </ul>
+
+    <h2>10. Limitations of Logistic Regression</h2>
+
+    <ul>
+        <li>May not perform well with complex nonlinear relationships.</li>
+        <li>Can be affected by multicollinearity.</li>
+        <li>May require feature scaling for better optimization.</li>
+        <li>Can struggle with highly imbalanced datasets.</li>
+        <li>Performance depends on suitable feature selection and data quality.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>11. Real-World Applications</h2>
+
+    <ul>
+        <li><b>Banking:</b> Loan default classification.</li>
+        <li><b>Email:</b> Spam detection.</li>
+        <li><b>Healthcare:</b> Supporting medical classification tasks.</li>
+        <li><b>Marketing:</b> Predicting customer responses.</li>
+        <li><b>Education:</b> Student pass/fail prediction.</li>
+        <li><b>E-commerce:</b> Predicting whether a customer will purchase a product.</li>
+    </ul>
+</section>
+
+<section id="conclusion">
+    <h2>12. Conclusion</h2>
+
+    <p>
+        Logistic Regression is an important supervised machine learning
+        algorithm used for classification. It predicts probabilities
+        using the sigmoid function and assigns observations to classes
+        using a decision threshold.
+    </p>
+
+    <p>
+        Learning Logistic Regression provides a strong foundation
+        for understanding classification algorithms and building
+        predictive models in Data Science.
+    </p>
+
+    <div class="highlight">
+        <b>Key Takeaway:</b> Linear Regression predicts numerical
+        values, while Logistic Regression predicts class probabilities
+        and categories.
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 | Logistic Regression - Machine Learning Blog</p>
+    <p>Learn • Classify • Predict</p>
+</footer>
+
+</body>
+</html>
